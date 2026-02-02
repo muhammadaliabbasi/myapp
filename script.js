@@ -31,36 +31,37 @@ const quizQuestions = [
     }
 ];
 
-let currentIndex = 0;
+let current = 0;
 let score = 0;
 
-const questionText = document.getElementById("questionText");
-const optionsList = document.getElementById("optionsList");
-const result = document.getElementById("result");
+function showQuestion() {
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const result = document.getElementById("result");
 
-function loadQuestion() {
-    if (currentIndex === quizQuestions.length) {
+    if (current === quizQuestions.length) {
         questionText.innerText = "";
         optionsList.innerHTML = "";
         result.innerText = `Your score: ${score}/${quizQuestions.length}`;
         return;
     }
 
-    const currentQuestion = quizQuestions[currentIndex];
-    questionText.innerText = currentQuestion.question;
+    const q = quizQuestions[current];
+    questionText.innerText = q.question;
     optionsList.innerHTML = "";
 
-    currentQuestion.options.forEach(option => {
+    q.options.forEach(option => {
         const li = document.createElement("li");
+        li.className = "list-group-item p-0 mb-2 border-0";
+
         const btn = document.createElement("button");
+        btn.className = "btn btn-outline-primary w-100 text-start";
         btn.innerText = option;
 
         btn.onclick = () => {
-            if (option === currentQuestion.answer) {
-                score++;
-            }
-            currentIndex++;
-            loadQuestion();
+            if (option === q.answer) score++;
+            current++;
+            showQuestion();
         };
 
         li.appendChild(btn);
@@ -68,10 +69,11 @@ function loadQuestion() {
     });
 }
 
-loadQuestion();
+showQuestion();
 
 const modeBtn = document.getElementById("modeBtn");
-modeBtn.onclick = () => {
+
+modeBtn.onclick = function () {
     document.body.classList.toggle("dark-mode");
 
     modeBtn.innerText = document.body.classList.contains("dark-mode")
